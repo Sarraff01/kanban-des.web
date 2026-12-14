@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Kanban | Gerenciador de Tarefas</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-conteudo">
+      <div>
+        <p class="subtitulo">ORGANIZAÇÃO PESSOAL</p>
+        <h1>Meu <span>Kanban</span></h1>
+        <p class="descricao-topo">Organize suas atividades e acompanhe seu progresso.</p>
+      </div>
+      <div class="icone-topo" aria-hidden="true">✓</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="painel formulario-painel">
+      <div class="titulo-secao">
+        <div>
+          <p class="subtitulo">NOVA ATIVIDADE</p>
+          <h2 id="tituloFormulario">Cadastrar tarefa</h2>
+        </div>
+        <span class="etiqueta">Kanban</span>
+      </div>
+
+      <form id="formTarefa">
+        <div class="campo">
+          <label for="titulo">Título</label>
+          <input type="text" id="titulo" placeholder="Ex.: Estudar para a prova" required>
+        </div>
+
+        <div class="campo">
+          <label for="descricao">Descrição</label>
+          <textarea id="descricao" rows="3" placeholder="Descreva o que precisa ser feito..." required></textarea>
+        </div>
+
+        <div class="linha-campos">
+          <div class="campo">
+            <label for="prioridade">Prioridade</label>
+            <select id="prioridade" required>
+              <option value="">Selecione</option>
+              <option value="baixa">Baixa</option>
+              <option value="media">Média</option>
+              <option value="alta">Alta</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="prazo">Prazo</label>
+            <input type="date" id="prazo" required>
+          </div>
+        </div>
+
+        <div class="acoes-formulario">
+          <button type="submit" class="botao botao-principal" id="botaoSalvar">Adicionar tarefa</button>
+          <button type="button" class="botao botao-secundario oculto" id="botaoCancelar">Cancelar edição</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="secao-quadro">
+      <div class="titulo-secao titulo-quadro">
+        <div>
+          <p class="subtitulo">VISÃO GERAL</p>
+          <h2>Quadro de tarefas</h2>
+        </div>
+        <p class="texto-ajuda">Use os botões dos cartões para movimentar as tarefas.</p>
+      </div>
+
+      <div class="quadro">
+        <section class="coluna">
+          <div class="cabecalho-coluna">
+            <div class="nome-coluna"><span class="ponto ponto-fazer"></span><h3>A fazer</h3></div>
+            <span class="contador" id="contador-fazer">0</span>
+          </div>
+          <div class="lista-tarefas" id="coluna-fazer"></div>
+        </section>
+
+        <section class="coluna">
+          <div class="cabecalho-coluna">
+            <div class="nome-coluna"><span class="ponto ponto-andamento"></span><h3>Em andamento</h3></div>
+            <span class="contador" id="contador-andamento">0</span>
+          </div>
+          <div class="lista-tarefas" id="coluna-andamento"></div>
+        </section>
+
+        <section class="coluna">
+          <div class="cabecalho-coluna">
+            <div class="nome-coluna"><span class="ponto ponto-concluido"></span><h3>Concluídas</h3></div>
+            <span class="contador" id="contador-concluido">0</span>
+          </div>
+          <div class="lista-tarefas" id="coluna-concluido"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="painel painel-grafico">
+      <div class="titulo-secao">
+        <div>
+          <p class="subtitulo">ACOMPANHAMENTO</p>
+          <h2>Distribuição das tarefas</h2>
+          <p class="texto-ajuda">Quantidade de atividades em cada situação.</p>
+        </div>
+      </div>
+      <div class="area-grafico">
+        <canvas id="graficoKanban" aria-label="Gráfico de pizza da distribuição das tarefas"></canvas>
+      </div>
+    </section>
+
+    <footer>Meu Kanban • Sistema de gerenciamento de tarefas</footer>
+  </main>
+</body>
+</html>
